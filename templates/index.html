@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Portfolio</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav id="nav">
+  <a href="#home" class="logo" data-t="name">Portfolio</a>
+  <button id="burger" aria-label="Menu">&#9776;</button>
+  <ul id="menu">
+    <li><a href="#about">About</a></li><li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Achievements</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header id="home" class="hero">
+  <div class="hero-text">
+    <p class="chip" data-t="intro"></p>
+    <h1 class="glow" data-t="name"></h1>
+    <h2 data-t="title"></h2>
+    <p class="muted" data-t="description"></p>
+    <div class="btns">
+      <a class="btn" href="#projects">Explore My Portfolio</a>
+      <a class="btn ghost" id="resumeBtn" href="#">Download Resume</a>
+    </div>
+  </div>
+  <div class="photo-wrap"><div class="photo" id="photo"><span id="initials"></span></div></div>
+</header>
+
+<section id="about"><h2 class="title">About Me</h2>
+  <div class="grid two">
+    <div class="card reveal"><h3>Personal Introduction</h3><p data-t="about"></p><h3>Career Objective</h3><p data-t="objective"></p><h3>Career Goals</h3><p data-t="goals"></p></div>
+    <div class="card reveal"><h3>Details</h3>
+      <p><b>Full Name:</b> <span data-t="fullname"></span></p>
+      <p><b>Date of Birth:</b> <span data-t="dob"></span></p>
+      <p><b>Address:</b> <span data-t="address"></span></p>
+      <h3>Interests &amp; Hobbies</h3><div class="tags" id="interests"></div></div>
+  </div>
+</section>
+
+<section id="education"><h2 class="title">Education</h2><div class="timeline" id="eduList"></div></section>
+<section id="skills"><h2 class="title">Skills</h2><div class="grid skills" id="skillList"></div></section>
+<section id="projects"><h2 class="title">Projects</h2><div class="grid three" id="projList"></div></section>
+<section id="certificates"><h2 class="title">Certificates &amp; Achievements</h2><div class="grid three" id="certList"></div></section>
+
+<section id="contact"><h2 class="title">Contact</h2>
+  <div class="grid two">
+    <div class="card reveal"><h3>Get in touch</h3><div id="contactLinks" class="links"></div></div>
+    <form class="card reveal" id="form">
+      <input name="name" placeholder="Your name" required maxlength="100">
+      <input name="email" type="email" placeholder="Your email" required maxlength="150">
+      <textarea name="message" rows="5" placeholder="Your message" required maxlength="3000"></textarea>
+      <button class="btn" type="submit">Send Message</button><p id="formMsg" class="muted"></p>
+    </form>
+  </div>
+</section>
+
+<footer><p>&copy; <span id="year"></span> <span data-t="name"></span> &middot; <a href="/admin">Admin</a></p></footer>
+<div id="lightbox"><img alt="Certificate preview"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="{{ url_for('static', filename='js/scene.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
